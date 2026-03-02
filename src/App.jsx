@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const NAV_LINKS = ["Home", "Servicios", "Portfolio", "Blog", "Contacto"];
 
@@ -116,6 +116,8 @@ function Orb({ style }) {
 export default function Portfolio() {
   const [active, setActive] = useState("Home");
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
   const typed = useTypewriter([
     "Desarrollador Fullstack",
     "Java Spring Boot · Laravel",
@@ -125,14 +127,21 @@ export default function Portfolio() {
   ]);
 
   useEffect(() => {
-    const fn = () => setScrolled(window.scrollY > 40);
+    const fn = () => { setScrolled(window.scrollY > 40); setMenuOpen(false); };
     window.addEventListener("scroll", fn);
     return () => window.removeEventListener("scroll", fn);
+  }, []);
+
+  useEffect(() => {
+    const fn = (e) => { if (menuRef.current && !menuRef.current.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener("mousedown", fn);
+    return () => document.removeEventListener("mousedown", fn);
   }, []);
 
   const scrollTo = (id) => {
     document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
     setActive(id);
+    setMenuOpen(false);
   };
 
   return (
@@ -145,6 +154,30 @@ export default function Portfolio() {
 
         .nav-link { color:#8a9e7e; font-size:15px; font-weight:500; letter-spacing:.04em; padding:6px 0; border-bottom:1.5px solid transparent; transition:color .2s,border-color .2s; cursor:pointer; background:none; border-top:none; border-left:none; border-right:none; }
         .nav-link:hover,.nav-link.active { color:#94A885; border-bottom-color:#94A885; }
+
+        /* Hamburguesa */
+        .hamburger { display:none; flex-direction:column; justify-content:center; align-items:center; gap:5px; width:40px; height:40px; background:rgba(57,69,49,.15); border:1px solid rgba(57,69,49,.35); border-radius:10px; cursor:pointer; z-index:200; }
+        .hamburger span { display:block; width:20px; height:2px; background:#94A885; border-radius:2px; transition:all .3s; }
+        .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity:0; }
+        .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+        /* Menú móvil dropdown */
+        .mobile-menu { display:none; position:fixed; top:68px; left:0; right:0; z-index:99; background:rgba(6,13,5,.97); backdrop-filter:blur(20px); border-bottom:1px solid rgba(57,69,49,.2); padding:16px 24px 24px; flex-direction:column; gap:4px; }
+        .mobile-menu.open { display:flex; }
+        .mobile-nav-link { color:#8a9e7e; font-size:16px; font-weight:500; padding:12px 16px; border-radius:10px; background:none; border:none; cursor:pointer; text-align:left; transition:all .2s; width:100%; }
+        .mobile-nav-link:hover,.mobile-nav-link.active { color:#94A885; background:rgba(57,69,49,.12); }
+        .mobile-cta { margin-top:8px; width:100%; justify-content:center; }
+
+        /* Desktop nav links — ocultar en móvil */
+        .desktop-nav { display:flex; gap:32px; align-items:center; }
+        .desktop-cta { display:flex; }
+
+        @media (max-width: 768px) {
+          .desktop-nav { display:none; }
+          .desktop-cta { display:none; }
+          .hamburger { display:flex; }
+        }
 
         .skill-chip { display:inline-flex; align-items:center; padding:7px 16px; border-radius:100px; font-size:13px; font-weight:600; letter-spacing:.04em; background:rgba(57,69,49,.12); border:1px solid rgba(57,69,49,.3); color:#94A885; transition:all .2s; }
         .skill-chip:hover { background:rgba(57,69,49,.25); border-color:rgba(148,168,133,.5); }
@@ -170,8 +203,29 @@ export default function Portfolio() {
 
         .section-label { font-size:12px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:#4a6a3f; margin-bottom:12px; }
         .section-title { font-family:'Lilita One',cursive; font-size:clamp(32px,4.5vw,54px); line-height:1.15; color:#eef5ec; margin-bottom:18px; }
-        .tag { font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; padding:4px 12px; border-radius:100px; background:rgba(57,69,49,.2); border:1px solid rgba(57,69,49,.4); color:#7d9a6d; }
+        .tag { font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; padding:4px 12px; border-radius:100px; background:rgba(57,69,49,.2); border:1px solid rgba(57,69,49,.4); color:#7d9a6d; white-space:nowrap; }
         .exp-dot { width:11px; height:11px; border-radius:50%; background:#394531; box-shadow:0 0 12px rgba(57,69,49,.7); flex-shrink:0; margin-top:6px; }
+
+        /* Hero responsive */
+        @media (max-width: 900px) {
+          .hero-avatar {
+            flex: 0 0 100% !important;
+            width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            order: -1;
+            margin-bottom: 8px;
+          }
+          .hero-avatar > div {
+            width: 260px !important;
+            height: 260px !important;
+          }
+          .hero-avatar .avatar-circle {
+            width: 210px !important;
+            height: 210px !important;
+          }
+        }
 
         @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
         @keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
@@ -191,22 +245,42 @@ export default function Portfolio() {
       <Orb style={{ width:500, height:500, bottom:"20%", right:-100, background:"radial-gradient(circle,rgba(38,48,32,.1) 0%,transparent 70%)" }} />
 
       {/* NAV */}
-      <nav style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, padding:"0 max(24px,5vw)", height:68, display:"flex", alignItems:"center", justifyContent:"space-between", background:scrolled?"rgba(6,13,5,.92)":"transparent", backdropFilter:scrolled?"blur(20px)":"none", borderBottom:scrolled?"1px solid rgba(255,255,255,.05)":"none", transition:"all .3s" }}>
-        <div style={{ display:"flex", alignItems:"center", gap:10 }}>
-          <div style={{ width:38, height:38, borderRadius:10, background:"linear-gradient(135deg,#394531,#94A885)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Lilita One',cursive", fontSize:16, color:"white", letterSpacing:1 }}>VR</div>
-          <span style={{ fontFamily:"'Lilita One',cursive", fontSize:20, color:"#eef5ec" }}>Vidal<span style={{ color:"#94A885" }}>.</span></span>
+      <nav ref={menuRef} style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, background:scrolled||menuOpen?"rgba(6,13,5,.97)":"transparent", backdropFilter:scrolled||menuOpen?"blur(20px)":"none", borderBottom:scrolled?"1px solid rgba(255,255,255,.05)":"none", transition:"all .3s" }}>
+        <div style={{ padding:"0 max(20px,4vw)", height:68, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
+          {/* Logo */}
+          <div style={{ display:"flex", alignItems:"center", gap:10, flexShrink:0 }}>
+            <div style={{ width:38, height:38, borderRadius:10, background:"linear-gradient(135deg,#394531,#94A885)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Lilita One',cursive", fontSize:16, color:"white", letterSpacing:1 }}>VR</div>
+            <span style={{ fontFamily:"'Lilita One',cursive", fontSize:20, color:"#eef5ec" }}>Vidal<span style={{ color:"#94A885" }}>.</span></span>
+          </div>
+
+          {/* Desktop nav */}
+          <div className="desktop-nav">
+            {NAV_LINKS.map(link => (
+              <button key={link} className={`nav-link ${active===link?"active":""}`} onClick={() => scrollTo(link)}>{link}</button>
+            ))}
+          </div>
+          <div className="desktop-cta">
+            <button className="cta-btn cta-primary" style={{ padding:"11px 24px", fontSize:14 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
+          </div>
+
+          {/* Hamburger */}
+          <button className={`hamburger ${menuOpen?"open":""}`} onClick={() => setMenuOpen(o => !o)} aria-label="Menú">
+            <span /><span /><span />
+          </button>
         </div>
-        <div style={{ display:"flex", gap:32, alignItems:"center" }}>
+
+        {/* Mobile dropdown */}
+        <div className={`mobile-menu ${menuOpen?"open":""}`}>
           {NAV_LINKS.map(link => (
-            <button key={link} className={`nav-link ${active===link?"active":""}`} onClick={() => scrollTo(link)}>{link}</button>
+            <button key={link} className={`mobile-nav-link ${active===link?"active":""}`} onClick={() => scrollTo(link)}>{link}</button>
           ))}
+          <button className="cta-btn cta-primary mobile-cta" style={{ marginTop:12 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
         </div>
-        <button className="cta-btn cta-primary" style={{ padding:"11px 24px", fontSize:14 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
       </nav>
 
       {/* HERO */}
       <section id="home" style={{ minHeight:"100vh", display:"flex", alignItems:"center", padding:"80px max(24px,7vw) 60px", position:"relative" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto", width:"100%", display:"flex", alignItems:"center", gap:60, flexWrap:"wrap" }}>
+        <div style={{ maxWidth:1200, margin:"0 auto", width:"100%", display:"flex", alignItems:"center", gap:40, flexWrap:"wrap", justifyContent:"center" }}>
 
           <div style={{ flex:"1 1 480px", zIndex:2 }}>
             <div className="fade-in-up" style={{ animationDelay:"0s" }}>
@@ -257,12 +331,12 @@ export default function Portfolio() {
           </div>
 
           {/* Avatar — imagen 320px (era 300px, +20px) */}
-          <div className="floating" style={{ flex:"0 0 420px", display:"flex", justifyContent:"center", position:"relative", zIndex:2 }}>
+          <div className="floating hero-avatar" style={{ flex:"0 0 420px", display:"flex", justifyContent:"center", position:"relative", zIndex:2 }}>
             <div style={{ position:"relative", width:400, height:400 }}>
               {[1, 0.65, 0.4].map((scale, i) => (
                 <div key={i} style={{ position:"absolute", inset:0, borderRadius:"50%", border:`1px solid rgba(57,69,49,${0.3-i*0.08})`, top:"50%", left:"50%", width:"100%", height:"100%", marginTop:"-50%", marginLeft:"-50%", transform:`scale(${scale})` }} />
               ))}
-              <div style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:320, height:320, borderRadius:"50%", background:"linear-gradient(135deg,rgba(57,69,49,.4),rgba(45,57,38,.6))", border:"3px solid rgba(148,168,133,.4)", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 0 80px rgba(57,69,49,.35), inset 0 0 40px rgba(0,0,0,.4)", overflow:"hidden" }}>
+              <div className="avatar-circle" style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:320, height:320, borderRadius:"50%", background:"linear-gradient(135deg,rgba(57,69,49,.4),rgba(45,57,38,.6))", border:"3px solid rgba(148,168,133,.4)", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 0 80px rgba(57,69,49,.35), inset 0 0 40px rgba(0,0,0,.4)", overflow:"hidden" }}>
                 <img src="/perfil.png" alt="Alfonso Vidal" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
               </div>
               <div className="spin-slow" style={{ position:"absolute", inset:-10 }}>
