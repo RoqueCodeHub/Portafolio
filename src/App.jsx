@@ -240,138 +240,138 @@ export default function Portfolio() {
         ::-webkit-scrollbar-thumb { background:#394531; border-radius:2px; }
       `}</style>
 
-      <Orb style={{ width:600, height:600, top:-200, right:-200, background:"radial-gradient(circle,rgba(57,69,49,.18) 0%,transparent 70%)" }} />
-      <Orb style={{ width:400, height:400, top:"50%", left:-150, background:"radial-gradient(circle,rgba(45,57,38,.12) 0%,transparent 70%)" }} />
-      <Orb style={{ width:500, height:500, bottom:"20%", right:-100, background:"radial-gradient(circle,rgba(38,48,32,.1) 0%,transparent 70%)" }} />
+      <Orb style={{ width: 600, height: 600, top: -200, right: -200, background: "radial-gradient(circle,rgba(57,69,49,.18) 0%,transparent 70%)" }} />
+      <Orb style={{ width: 400, height: 400, top: "50%", left: -150, background: "radial-gradient(circle,rgba(45,57,38,.12) 0%,transparent 70%)" }} />
+      <Orb style={{ width: 500, height: 500, bottom: "20%", right: -100, background: "radial-gradient(circle,rgba(38,48,32,.1) 0%,transparent 70%)" }} />
 
       {/* NAV */}
-      <nav ref={menuRef} style={{ position:"fixed", top:0, left:0, right:0, zIndex:100, background:scrolled||menuOpen?"rgba(6,13,5,.97)":"transparent", backdropFilter:scrolled||menuOpen?"blur(20px)":"none", borderBottom:scrolled?"1px solid rgba(255,255,255,.05)":"none", transition:"all .3s" }}>
-        <div style={{ padding:"0 max(20px,4vw)", height:68, display:"flex", alignItems:"center", justifyContent:"space-between" }}>
+      <nav ref={menuRef} style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, background: scrolled || menuOpen ? "rgba(6,13,5,.97)" : "transparent", backdropFilter: scrolled || menuOpen ? "blur(20px)" : "none", borderBottom: scrolled ? "1px solid rgba(255,255,255,.05)" : "none", transition: "all .3s" }}>
+        <div style={{ padding: "0 max(20px,4vw)", height: 68, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {/* Logo */}
-          <div style={{ display:"flex", alignItems:"center", gap:10, flexShrink:0 }}>
-            <div style={{ width:38, height:38, borderRadius:10, background:"linear-gradient(135deg,#394531,#94A885)", display:"flex", alignItems:"center", justifyContent:"center", fontFamily:"'Lilita One',cursive", fontSize:16, color:"white", letterSpacing:1 }}>VR</div>
-            <span style={{ fontFamily:"'Lilita One',cursive", fontSize:20, color:"#eef5ec" }}>Vidal<span style={{ color:"#94A885" }}>.</span></span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, flexShrink: 0 }}>
+            <div style={{ width: 38, height: 38, borderRadius: 10, background: "linear-gradient(135deg,#394531,#94A885)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Lilita One',cursive", fontSize: 16, color: "white", letterSpacing: 1 }}>VR</div>
+            <span style={{ fontFamily: "'Lilita One',cursive", fontSize: 20, color: "#eef5ec" }}>Vidal<span style={{ color: "#94A885" }}>.</span></span>
           </div>
 
           {/* Desktop nav */}
           <div className="desktop-nav">
             {NAV_LINKS.map(link => (
-              <button key={link} className={`nav-link ${active===link?"active":""}`} onClick={() => scrollTo(link)}>{link}</button>
+              <button key={link} className={`nav-link ${active === link ? "active" : ""}`} onClick={() => scrollTo(link)}>{link}</button>
             ))}
           </div>
           <div className="desktop-cta">
-            <button className="cta-btn cta-primary" style={{ padding:"11px 24px", fontSize:14 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
+            <button className="cta-btn cta-primary" style={{ padding: "11px 24px", fontSize: 14 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
           </div>
 
           {/* Hamburger */}
-          <button className={`hamburger ${menuOpen?"open":""}`} onClick={() => setMenuOpen(o => !o)} aria-label="Menú">
+          <button className={`hamburger ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen(o => !o)} aria-label="Menú">
             <span /><span /><span />
           </button>
         </div>
 
         {/* Mobile dropdown */}
-        <div className={`mobile-menu ${menuOpen?"open":""}`}>
+        <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
           {NAV_LINKS.map(link => (
-            <button key={link} className={`mobile-nav-link ${active===link?"active":""}`} onClick={() => scrollTo(link)}>{link}</button>
+            <button key={link} className={`mobile-nav-link ${active === link ? "active" : ""}`} onClick={() => scrollTo(link)}>{link}</button>
           ))}
-          <button className="cta-btn cta-primary mobile-cta" style={{ marginTop:12 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
+          <button className="cta-btn cta-primary mobile-cta" style={{ marginTop: 12 }} onClick={() => scrollTo("Contacto")}>Contrátame →</button>
         </div>
       </nav>
 
       {/* HERO */}
-      <section id="home" style={{ minHeight:"100vh", display:"flex", alignItems:"center", padding:"80px max(24px,7vw) 60px", position:"relative" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto", width:"100%", display:"flex", alignItems:"center", gap:40, flexWrap:"wrap", justifyContent:"center" }}>
+      <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", padding: "80px max(24px,7vw) 60px", position: "relative" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", width: "100%", display: "flex", alignItems: "center", gap: 40, flexWrap: "wrap", justifyContent: "center" }}>
 
-          <div style={{ flex:"1 1 480px", zIndex:2 }}>
-            <div className="fade-in-up" style={{ animationDelay:"0s" }}>
-              <span style={{ display:"inline-flex", alignItems:"center", gap:8, padding:"7px 16px", borderRadius:100, background:"rgba(57,69,49,.15)", border:"1px solid rgba(57,69,49,.3)", fontSize:13, color:"#7d9a6d", marginBottom:24, fontWeight:600 }}>
-                <span style={{ width:7, height:7, borderRadius:"50%", background:"#22c55e", display:"inline-block" }}></span>
+          <div style={{ flex: "1 1 480px", zIndex: 2 }}>
+            <div className="fade-in-up" style={{ animationDelay: "0s" }}>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "7px 16px", borderRadius: 100, background: "rgba(57,69,49,.15)", border: "1px solid rgba(57,69,49,.3)", fontSize: 13, color: "#7d9a6d", marginBottom: 24, fontWeight: 600 }}>
+                <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#22c55e", display: "inline-block" }}></span>
                 Disponible para nuevos proyectos
               </span>
             </div>
 
-            <div className="fade-in-up" style={{ animationDelay:"0.1s" }}>
-              <h1 className="lilita" style={{ fontSize:"clamp(40px,6.5vw,80px)", lineHeight:1.05, color:"#eef5ec", marginBottom:8 }}>
+            <div className="fade-in-up" style={{ animationDelay: "0.1s" }}>
+              <h1 className="lilita" style={{ fontSize: "clamp(40px,6.5vw,80px)", lineHeight: 1.05, color: "#eef5ec", marginBottom: 8 }}>
                 Hola, soy<br />
-                <span style={{ background:"linear-gradient(135deg,#94A885,#394531)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Alfonso Vidal</span><br />
-                <span style={{ background:"linear-gradient(135deg,#94A885,#394531)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent" }}>Roque Mamani</span>
+                <span style={{ background: "linear-gradient(135deg,#94A885,#394531)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>A. Vidal</span><br />
+                <span style={{ background: "linear-gradient(135deg,#94A885,#394531)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Roque Mamani</span>
               </h1>
             </div>
 
-            <div className="fade-in-up" style={{ animationDelay:"0.2s", marginBottom:24, height:40, display:"flex", alignItems:"center" }}>
-              <span style={{ fontSize:"clamp(16px,2.5vw,23px)", color:"#7a9070", fontWeight:300 }}>
-                {typed}<span style={{ color:"#94A885" }}>|</span>
+            <div className="fade-in-up" style={{ animationDelay: "0.2s", marginBottom: 24, height: 40, display: "flex", alignItems: "center" }}>
+              <span style={{ fontSize: "clamp(16px,2.5vw,23px)", color: "#7a9070", fontWeight: 300 }}>
+                {typed}<span style={{ color: "#94A885" }}>|</span>
               </span>
             </div>
 
-            <div className="fade-in-up" style={{ animationDelay:"0.3s" }}>
-              <p style={{ fontSize:16, lineHeight:1.8, color:"#7a8e6e", maxWidth:500, marginBottom:16 }}>
-                Bachiller en Ingeniería de Sistemas — <strong style={{ color:"#94A885" }}>UNAMAD</strong>.
-                Desarrollador <strong style={{ color:"#94A885" }}>Fullstack</strong> con backend en{" "}
-                <strong style={{ color:"#94A885" }}>Java Spring Boot</strong> y <strong style={{ color:"#94A885" }}>Laravel</strong>,
-                frontend con <strong style={{ color:"#94A885" }}>React · Next.js · Angular</strong>.
-                Especialista en <strong style={{ color:"#94A885" }}>redes, telecomunicaciones</strong> y <strong style={{ color:"#94A885" }}>docencia TI</strong>.
+            <div className="fade-in-up" style={{ animationDelay: "0.3s" }}>
+              <p style={{ fontSize: 16, lineHeight: 1.8, color: "#7a8e6e", maxWidth: 500, marginBottom: 16 }}>
+                Bachiller en Ingeniería de Sistemas — <strong style={{ color: "#94A885" }}>UNAMAD</strong>.
+                Desarrollador <strong style={{ color: "#94A885" }}>Fullstack</strong> con backend en{" "}
+                <strong style={{ color: "#94A885" }}>Java Spring Boot</strong> y <strong style={{ color: "#94A885" }}>Laravel</strong>,
+                frontend con <strong style={{ color: "#94A885" }}>React · Next.js · Angular</strong>.
+                Especialista en <strong style={{ color: "#94A885" }}>redes, telecomunicaciones</strong> y <strong style={{ color: "#94A885" }}>docencia TI</strong>.
               </p>
-              <p style={{ fontSize:15, color:"#596858", marginBottom:36 }}>📍 Lima, Perú &nbsp;·&nbsp; 📞 915 107 935</p>
+              <p style={{ fontSize: 15, color: "#596858", marginBottom: 36 }}>📍 Lima, Perú &nbsp;·&nbsp; 📞 915 107 935</p>
             </div>
 
-            <div className="fade-in-up" style={{ animationDelay:"0.4s", display:"flex", gap:14, flexWrap:"wrap" }}>
+            <div className="fade-in-up" style={{ animationDelay: "0.4s", display: "flex", gap: 14, flexWrap: "wrap" }}>
               <button className="cta-btn cta-primary" onClick={() => scrollTo("Servicios")}>Ver Servicios ↗</button>
               <button className="cta-btn cta-ghost" onClick={() => scrollTo("Contacto")}>Contactar</button>
             </div>
 
-            <div className="fade-in-up" style={{ animationDelay:"0.5s", display:"flex", gap:44, marginTop:52 }}>
-              {[["5+","Años exp."],["8+","Certificados"],["3","Diplomas ESCADE"]].map(([num, label]) => (
+            <div className="fade-in-up" style={{ animationDelay: "0.5s", display: "flex", gap: 44, marginTop: 52 }}>
+              {[["5+", "Años exp."], ["8+", "Certificados"], ["3", "Diplomas ESCADE"]].map(([num, label]) => (
                 <div key={label}>
-                  <div className="lilita" style={{ fontSize:34, color:"#eef5ec" }}>{num}</div>
-                  <div style={{ fontSize:13, color:"#596858", fontWeight:500 }}>{label}</div>
+                  <div className="lilita" style={{ fontSize: 34, color: "#eef5ec" }}>{num}</div>
+                  <div style={{ fontSize: 13, color: "#596858", fontWeight: 500 }}>{label}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Avatar — imagen 320px (era 300px, +20px) */}
-          <div className="floating hero-avatar" style={{ flex:"0 0 420px", display:"flex", justifyContent:"center", position:"relative", zIndex:2 }}>
-            <div style={{ position:"relative", width:400, height:400 }}>
+          <div className="floating hero-avatar" style={{ flex: "0 0 420px", display: "flex", justifyContent: "center", position: "relative", zIndex: 2 }}>
+            <div style={{ position: "relative", width: 400, height: 400 }}>
               {[1, 0.65, 0.4].map((scale, i) => (
-                <div key={i} style={{ position:"absolute", inset:0, borderRadius:"50%", border:`1px solid rgba(57,69,49,${0.3-i*0.08})`, top:"50%", left:"50%", width:"100%", height:"100%", marginTop:"-50%", marginLeft:"-50%", transform:`scale(${scale})` }} />
+                <div key={i} style={{ position: "absolute", inset: 0, borderRadius: "50%", border: `1px solid rgba(57,69,49,${0.3 - i * 0.08})`, top: "50%", left: "50%", width: "100%", height: "100%", marginTop: "-50%", marginLeft: "-50%", transform: `scale(${scale})` }} />
               ))}
-              <div className="avatar-circle" style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-50%,-50%)", width:320, height:320, borderRadius:"50%", background:"linear-gradient(135deg,rgba(57,69,49,.4),rgba(45,57,38,.6))", border:"3px solid rgba(148,168,133,.4)", display:"flex", alignItems:"center", justifyContent:"center", boxShadow:"0 0 80px rgba(57,69,49,.35), inset 0 0 40px rgba(0,0,0,.4)", overflow:"hidden" }}>
-                <img src="/perfil.png" alt="Alfonso Vidal" style={{ width:"100%", height:"100%", objectFit:"cover" }} />
+              <div className="avatar-circle" style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 320, height: 320, borderRadius: "50%", background: "linear-gradient(135deg,rgba(57,69,49,.4),rgba(45,57,38,.6))", border: "3px solid rgba(148,168,133,.4)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 0 80px rgba(57,69,49,.35), inset 0 0 40px rgba(0,0,0,.4)", overflow: "hidden" }}>
+                <img src="/perfil.png" alt="A. Vidal" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
-              <div className="spin-slow" style={{ position:"absolute", inset:-10 }}>
-                <div style={{ width:11, height:11, borderRadius:"50%", background:"#94A885", boxShadow:"0 0 16px #94A885", position:"absolute", top:0, left:"50%", transform:"translateX(-50%)" }} />
+              <div className="spin-slow" style={{ position: "absolute", inset: -10 }}>
+                <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#94A885", boxShadow: "0 0 16px #94A885", position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)" }} />
               </div>
             </div>
           </div>
         </div>
 
-        <div style={{ position:"absolute", bottom:32, left:"50%", transform:"translateX(-50%)", display:"flex", flexDirection:"column", alignItems:"center", gap:8, opacity:.4 }}>
-          <div style={{ width:1, height:40, background:"linear-gradient(to bottom,transparent,#394531)" }} />
-          <span style={{ fontSize:11, letterSpacing:"0.2em", color:"#394531" }}>SCROLL</span>
+        <div style={{ position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, opacity: .4 }}>
+          <div style={{ width: 1, height: 40, background: "linear-gradient(to bottom,transparent,#394531)" }} />
+          <span style={{ fontSize: 11, letterSpacing: "0.2em", color: "#394531" }}>SCROLL</span>
         </div>
       </section>
 
       {/* SERVICIOS */}
-      <section id="servicios" style={{ padding:"100px max(24px,7vw)", position:"relative" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ marginBottom:60, maxWidth:560 }}>
+      <section id="servicios" style={{ padding: "100px max(24px,7vw)", position: "relative" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ marginBottom: 60, maxWidth: 560 }}>
             <p className="section-label">// Servicios</p>
-            <h2 className="section-title">Lo que puedo<br /><span style={{ color:"#4a6a3f" }}>hacer por ti</span></h2>
-            <p style={{ color:"#7a8e6e", fontSize:16, lineHeight:1.7 }}>Soluciones tecnológicas end-to-end: desarrollo web fullstack, sistemas empresariales, microservicios, infraestructura de redes y capacitación especializada.</p>
+            <h2 className="section-title">Lo que puedo<br /><span style={{ color: "#4a6a3f" }}>hacer por ti</span></h2>
+            <p style={{ color: "#7a8e6e", fontSize: 16, lineHeight: 1.7 }}>Soluciones tecnológicas end-to-end: desarrollo web fullstack, sistemas empresariales, microservicios, infraestructura de redes y capacitación especializada.</p>
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))", gap:20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(250px,1fr))", gap: 20 }}>
             {SERVICES.map((s, i) => (
               <div key={i} className="service-card">
-                <div style={{ fontSize:40, marginBottom:20 }}>{s.icon}</div>
-                <h3 className="lilita" style={{ fontSize:22, color:"#eef5ec", marginBottom:12 }}>{s.title}</h3>
-                <p style={{ color:"#7a8e6e", fontSize:15, lineHeight:1.7 }}>{s.desc}</p>
+                <div style={{ fontSize: 40, marginBottom: 20 }}>{s.icon}</div>
+                <h3 className="lilita" style={{ fontSize: 22, color: "#eef5ec", marginBottom: 12 }}>{s.title}</h3>
+                <p style={{ color: "#7a8e6e", fontSize: 15, lineHeight: 1.7 }}>{s.desc}</p>
               </div>
             ))}
           </div>
-          <div style={{ marginTop:60 }}>
-            <p style={{ fontSize:13, color:"#596858", letterSpacing:"0.15em", fontWeight:600, marginBottom:20 }}>TECNOLOGÍAS & HERRAMIENTAS</p>
-            <div style={{ display:"flex", flexWrap:"wrap", gap:10 }}>
+          <div style={{ marginTop: 60 }}>
+            <p style={{ fontSize: 13, color: "#596858", letterSpacing: "0.15em", fontWeight: 600, marginBottom: 20 }}>TECNOLOGÍAS & HERRAMIENTAS</p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
               {SKILLS.map(s => <span key={s} className="skill-chip">{s}</span>)}
             </div>
           </div>
@@ -379,20 +379,20 @@ export default function Portfolio() {
       </section>
 
       {/* EXPERIENCIA */}
-      <section style={{ padding:"0 max(24px,7vw) 100px" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ marginBottom:48 }}>
+      <section style={{ padding: "0 max(24px,7vw) 100px" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ marginBottom: 48 }}>
             <p className="section-label">// Experiencia</p>
-            <h2 className="section-title">Trayectoria<br /><span style={{ color:"#4a6a3f" }}>profesional</span></h2>
+            <h2 className="section-title">Trayectoria<br /><span style={{ color: "#4a6a3f" }}>profesional</span></h2>
           </div>
-          <div style={{ borderLeft:"1px solid rgba(57,69,49,.25)", paddingLeft:32 }}>
+          <div style={{ borderLeft: "1px solid rgba(57,69,49,.25)", paddingLeft: 32 }}>
             {EXPERIENCE.map((e, i) => (
-              <div key={i} style={{ position:"relative", paddingBottom:36 }}>
-                <div className="exp-dot" style={{ position:"absolute", left:-37, top:6 }} />
-                <div className="lilita" style={{ fontSize:19, color:"#eef5ec", marginBottom:4 }}>
-                  {e.role} <span style={{ color:"#596858", fontWeight:400, fontSize:15, fontFamily:"'DM Sans',sans-serif" }}>@ {e.company}</span>
+              <div key={i} style={{ position: "relative", paddingBottom: 36 }}>
+                <div className="exp-dot" style={{ position: "absolute", left: -37, top: 6 }} />
+                <div className="lilita" style={{ fontSize: 19, color: "#eef5ec", marginBottom: 4 }}>
+                  {e.role} <span style={{ color: "#596858", fontWeight: 400, fontSize: 15, fontFamily: "'DM Sans',sans-serif" }}>@ {e.company}</span>
                 </div>
-                <div style={{ color:"#7a8e6e", fontSize:15 }}>{e.desc}</div>
+                <div style={{ color: "#7a8e6e", fontSize: 15 }}>{e.desc}</div>
               </div>
             ))}
           </div>
@@ -400,29 +400,29 @@ export default function Portfolio() {
       </section>
 
       {/* PORTFOLIO */}
-      <section id="portfolio" style={{ padding:"0 max(24px,7vw) 100px" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ marginBottom:48 }}>
+      <section id="portfolio" style={{ padding: "0 max(24px,7vw) 100px" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ marginBottom: 48 }}>
             <p className="section-label">// Portfolio</p>
-            <h2 className="section-title">Certificados &<br /><span style={{ color:"#4a6a3f" }}>formación</span></h2>
-            <p style={{ color:"#7a8e6e", fontSize:16 }}>Más de 800 horas lectivas acumuladas en formación especializada.</p>
+            <h2 className="section-title">Certificados &<br /><span style={{ color: "#4a6a3f" }}>formación</span></h2>
+            <p style={{ color: "#7a8e6e", fontSize: 16 }}>Más de 800 horas lectivas acumuladas en formación especializada.</p>
           </div>
-          <div style={{ background:"rgba(57,69,49,.07)", border:"1px solid rgba(57,69,49,.2)", borderRadius:20, padding:"30px 34px", marginBottom:32, display:"flex", gap:24, alignItems:"center", flexWrap:"wrap" }}>
-            <div style={{ fontSize:52 }}>🎓</div>
+          <div style={{ background: "rgba(57,69,49,.07)", border: "1px solid rgba(57,69,49,.2)", borderRadius: 20, padding: "30px 34px", marginBottom: 32, display: "flex", gap: 24, alignItems: "center", flexWrap: "wrap" }}>
+            <div style={{ fontSize: 52 }}>🎓</div>
             <div>
-              <div className="lilita" style={{ fontSize:22, color:"#eef5ec", marginBottom:4 }}>Bachiller en Ingeniería de Sistemas e Informática</div>
-              <div style={{ color:"#7d9a6d", fontSize:15, marginBottom:4 }}>Universidad Nacional Amazónica de Madre de Dios – UNAMAD</div>
-              <div style={{ color:"#596858", fontSize:14 }}>Titulado el 19 de julio de 2021 · Puerto Maldonado, Perú</div>
+              <div className="lilita" style={{ fontSize: 22, color: "#eef5ec", marginBottom: 4 }}>Bachiller en Ingeniería de Sistemas e Informática</div>
+              <div style={{ color: "#7d9a6d", fontSize: 15, marginBottom: 4 }}>Universidad Nacional Amazónica de Madre de Dios – UNAMAD</div>
+              <div style={{ color: "#596858", fontSize: 14 }}>Titulado el 19 de julio de 2021 · Puerto Maldonado, Perú</div>
             </div>
           </div>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))", gap:14 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(300px,1fr))", gap: 14 }}>
             {CERTS.map((c, i) => (
               <div key={i} className="cert-card">
-                <div style={{ width:44, height:44, borderRadius:10, flexShrink:0, background:"rgba(57,69,49,.2)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:20 }}>📜</div>
+                <div style={{ width: 44, height: 44, borderRadius: 10, flexShrink: 0, background: "rgba(57,69,49,.2)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20 }}>📜</div>
                 <div>
-                  <div style={{ fontSize:14, fontWeight:600, color:"#e0ede0", marginBottom:4 }}>{c.title}</div>
-                  <div style={{ fontSize:13, color:"#4a6a3f", marginBottom:2 }}>{c.org}</div>
-                  <div style={{ fontSize:12, color:"#596858" }}>{c.year} · {c.hours}</div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: "#e0ede0", marginBottom: 4 }}>{c.title}</div>
+                  <div style={{ fontSize: 13, color: "#4a6a3f", marginBottom: 2 }}>{c.org}</div>
+                  <div style={{ fontSize: 12, color: "#596858" }}>{c.year} · {c.hours}</div>
                 </div>
               </div>
             ))}
@@ -431,55 +431,55 @@ export default function Portfolio() {
       </section>
 
       {/* BLOG */}
-      <section id="blog" style={{ padding:"0 max(24px,7vw) 100px" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto" }}>
-          <div style={{ marginBottom:48 }}>
+      <section id="blog" style={{ padding: "0 max(24px,7vw) 100px" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+          <div style={{ marginBottom: 48 }}>
             <p className="section-label">// Blog</p>
-            <h2 className="section-title">Artículos &<br /><span style={{ color:"#4a6a3f" }}>recursos</span></h2>
+            <h2 className="section-title">Artículos &<br /><span style={{ color: "#4a6a3f" }}>recursos</span></h2>
           </div>
           {BLOG_POSTS.map((post, i) => (
             <div key={i} className="blog-row">
-              <span style={{ fontSize:12, color:"#596858", fontWeight:600, minWidth:44 }}>{post.date}</span>
+              <span style={{ fontSize: 12, color: "#596858", fontWeight: 600, minWidth: 44 }}>{post.date}</span>
               <span className="tag">{post.tag}</span>
               <span className="blog-title">{post.title}</span>
-              <span style={{ marginLeft:"auto", color:"#596858", fontSize:20 }}>→</span>
+              <span style={{ marginLeft: "auto", color: "#596858", fontSize: 20 }}>→</span>
             </div>
           ))}
         </div>
       </section>
 
       {/* CONTACTO — solo datos, sin formulario */}
-      <section id="contacto" style={{ padding:"0 max(24px,7vw) 100px" }}>
-        <div style={{ maxWidth:1200, margin:"0 auto" }}>
+      <section id="contacto" style={{ padding: "0 max(24px,7vw) 100px" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto" }}>
 
           {/* CTA Banner */}
-          <div style={{ borderRadius:28, padding:"64px 52px", background:"linear-gradient(135deg,rgba(57,69,49,.18),rgba(45,57,38,.08))", border:"1px solid rgba(57,69,49,.25)", marginBottom:60, position:"relative", overflow:"hidden", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:32 }}>
-            <Orb style={{ width:300, height:300, top:-80, right:-60, background:"radial-gradient(circle,rgba(57,69,49,.2) 0%,transparent 70%)" }} />
+          <div style={{ borderRadius: 28, padding: "64px 52px", background: "linear-gradient(135deg,rgba(57,69,49,.18),rgba(45,57,38,.08))", border: "1px solid rgba(57,69,49,.25)", marginBottom: 60, position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 32 }}>
+            <Orb style={{ width: 300, height: 300, top: -80, right: -60, background: "radial-gradient(circle,rgba(57,69,49,.2) 0%,transparent 70%)" }} />
             <div>
-              <h2 className="lilita" style={{ fontSize:"clamp(24px,4vw,44px)", color:"#eef5ec", marginBottom:14 }}>
+              <h2 className="lilita" style={{ fontSize: "clamp(24px,4vw,44px)", color: "#eef5ec", marginBottom: 14 }}>
                 ¿Necesitas soporte TI<br />o un proyecto web?
               </h2>
-              <p style={{ color:"#7a8e6e", fontSize:16 }}>Estoy disponible. Conversemos.</p>
+              <p style={{ color: "#7a8e6e", fontSize: 16 }}>Estoy disponible. Conversemos.</p>
             </div>
-            <button className="cta-btn cta-primary" style={{ fontSize:16, padding:"18px 44px" }}>Hablemos →</button>
+            <button className="cta-btn cta-primary" style={{ fontSize: 16, padding: "18px 44px" }}>Hablemos →</button>
           </div>
 
           {/* Solo datos de contacto */}
-          <div style={{ maxWidth:520 }}>
+          <div style={{ maxWidth: 520 }}>
             <p className="section-label">// Contacto</p>
-            <h2 className="section-title" style={{ fontSize:"clamp(24px,3vw,40px)", marginBottom:28 }}>
-              Ponte en<br /><span style={{ color:"#4a6a3f" }}>contacto</span>
+            <h2 className="section-title" style={{ fontSize: "clamp(24px,3vw,40px)", marginBottom: 28 }}>
+              Ponte en<br /><span style={{ color: "#4a6a3f" }}>contacto</span>
             </h2>
-            <div style={{ display:"flex", flexDirection:"column", gap:18 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
               {[
-                ["📞","915 107 935"],
-                ["📧","faro_vidal@hotmail.com"],
-                ["📧","roquemamanialfonsovidal@gmail.com"],
-                ["📍","Jr. Salaverry 109, Magdalena del Mar, Lima"],
-                ["🎓","UNAMAD – Ing. Sistemas e Informática"]
+                ["📞", "915 107 935"],
+                ["📧", "faro_vidal@hotmail.com"],
+                ["📧", "roquemamanialfonsovidal@gmail.com"],
+                ["📍", "Jr. Salaverry 109, Magdalena del Mar, Lima"],
+                ["🎓", "UNAMAD – Ing. Sistemas e Informática"]
               ].map(([icon, val]) => (
-                <div key={val} style={{ display:"flex", alignItems:"flex-start", gap:14, fontSize:16, color:"#7a8e6e" }}>
-                  <span style={{ flexShrink:0, fontSize:18 }}>{icon}</span> {val}
+                <div key={val} style={{ display: "flex", alignItems: "flex-start", gap: 14, fontSize: 16, color: "#7a8e6e" }}>
+                  <span style={{ flexShrink: 0, fontSize: 18 }}>{icon}</span> {val}
                 </div>
               ))}
             </div>
@@ -488,14 +488,14 @@ export default function Portfolio() {
       </section>
 
       {/* FOOTER */}
-      <footer style={{ borderTop:"1px solid rgba(255,255,255,.05)", padding:"30px max(24px,7vw)", display:"flex", justifyContent:"space-between", alignItems:"center", flexWrap:"wrap", gap:16 }}>
-        <div className="lilita" style={{ fontSize:20, color:"#eef5ec" }}>Vidal<span style={{ color:"#94A885" }}>.</span></div>
-        <div style={{ fontSize:13, color:"#3d4d36" }}>© 2025 Alfonso Vidal Roque Mamani · Lima, Perú</div>
-        <div style={{ display:"flex", gap:24 }}>
-          {["LinkedIn","GitHub","Correo"].map(s => (
-            <span key={s} style={{ fontSize:13, color:"#596858", cursor:"pointer", transition:"color .2s" }}
-              onMouseEnter={e => e.target.style.color="#94A885"}
-              onMouseLeave={e => e.target.style.color="#596858"}>{s}</span>
+      <footer style={{ borderTop: "1px solid rgba(255,255,255,.05)", padding: "30px max(24px,7vw)", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
+        <div className="lilita" style={{ fontSize: 20, color: "#eef5ec" }}>Vidal<span style={{ color: "#94A885" }}>.</span></div>
+        <div style={{ fontSize: 13, color: "#3d4d36" }}>© 2025 A. Vidal Roque Mamani · Lima, Perú</div>
+        <div style={{ display: "flex", gap: 24 }}>
+          {["LinkedIn", "GitHub", "Correo"].map(s => (
+            <span key={s} style={{ fontSize: 13, color: "#596858", cursor: "pointer", transition: "color .2s" }}
+              onMouseEnter={e => e.target.style.color = "#94A885"}
+              onMouseLeave={e => e.target.style.color = "#596858"}>{s}</span>
           ))}
         </div>
       </footer>
